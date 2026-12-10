@@ -1,5 +1,6 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
+- Updated the development-only @lando/core lockfile dependency from 3.26.2 to 3.26.9.
 - Added support for Mailpit v1.30 and v1.31.
 - Changed the default Mailpit version from v1.29 to v1.31.
 - Updated the development-only @lando/argv lockfile dependency from 1.1.2 to 1.2.0.
