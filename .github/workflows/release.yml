@@ -47,11 +47,11 @@ jobs:
           [[ "v$(jq -r .version package.json)" == "$TAG_NAME" ]]
           [[ "$(jq -r .name package.json)" == "@$GITHUB_REPOSITORY" ]]
           # Mailpit has only a homepage. Supply npm provenance metadata after source sync.
-          if jq -e 'has("repository") | not' package.json >/dev/null; then
-            [[ "$(jq -r .homepage package.json)" == "https://github.com/$GITHUB_REPOSITORY" ]]
-            npm pkg set "repository=$GITHUB_REPOSITORY"
-          fi
-          [[ "$(jq -r .repository package.json)" == "$GITHUB_REPOSITORY" ]]
+          jq -e 'has("repository") | not' package.json >/dev/null
+          [[ "$(jq -r .homepage package.json)" == "https://github.com/$GITHUB_REPOSITORY" ]]
+          url="git+https://github.com/$GITHUB_REPOSITORY.git"
+          npm pkg set repository.type=git "repository.url=$url"
+          jq -e --arg url "$url" '.repository == {type: "git", url: $url}' package.json >/dev/null
           file=$(npm pack --silent --pack-destination "$RUNNER_TEMP")
           mv "$RUNNER_TEMP/$file" "$RUNNER_TEMP/release.tgz"
       - uses: actions/upload-artifact@v7
