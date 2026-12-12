@@ -1,5 +1,7 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
+## v1.2.0 - [December 12, 2026](https://github.com/lando/mailpit/releases/tag/v1.2.0)
+
 - Added support for Mailpit v1.30 and v1.31.
 - Changed the default Mailpit version from v1.29 to v1.31.
 
